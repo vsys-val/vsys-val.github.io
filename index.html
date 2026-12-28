@@ -1,1267 +1,478 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-lang="pt">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Valério, estudante de Ciência da Computação na UERJ. Backend em Python e engenharia de dados, com método antes de código.">
-<meta name="theme-color" content="#E4E5DF">
-<title>Valério</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<title>Valério | Produtos digitais e consultoria em tecnologia</title>
+<meta name="description" content="Sou Valério, empreendedor e consultor de tecnologia no Rio de Janeiro. Ajudo empresas a testar ideias, lançar produtos digitais e automatizar processos.">
+<link rel="preload" href="assets/dm-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* ============================================================
-   valerio / landing
-   Ground: calcário frio. Tinta: quase preto. Acento: ultramarino.
-   Display: Bricolage Grotesque · Texto: IBM Plex Sans · Dados: IBM Plex Mono
-   Tema único e deliberado: claro. Tudo pintado explicitamente.
-   ============================================================ */
-
-:root{
-  --ground:#E4E5DF;
-  --ground-2:#EEEFEA;
-  --ground-3:#D8DAD2;
-  --ink:#121310;
-  --ink-2:#5C5E54;
-  --line:rgba(18,19,16,.16);
-  --line-strong:rgba(18,19,16,.34);
-  --accent:#1F2ABF;
-  --accent-wash:rgba(31,42,191,.09);
-
-  --void:#121310;
-  --void-2:#1B1D17;
-  --on-void:#E4E5DF;
-  --on-void-2:#8B8E80;
-  --void-line:rgba(228,229,223,.18);
-  --accent-void:#8B93FF;
-
-  --sans:'IBM Plex Sans',system-ui,'Segoe UI',Roboto,sans-serif;
-  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
-  --display:'Bricolage Grotesque','IBM Plex Sans',system-ui,sans-serif;
-
-  --gutter:clamp(20px,4.5vw,72px);
-  --spine:74px;
-  --maxw:1440px;
-  --ease:cubic-bezier(.2,.7,.2,1);
-  color-scheme:light;
+@font-face{font-family:DM;src:url(assets/dm-sans-latin-wght.woff2);font-weight:100 1000;font-display:swap}
+:root{--ink:#17160f;--sun:#ffca20;--cream:#fffbef;--mint:#a5edc2;--lilac:#c9bbff;--ease:cubic-bezier(.2,.75,.2,1);--pad:clamp(64px,7vw,120px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--cream);font:100% DM,Arial,sans-serif;color:var(--ink)}
+body,h1,h2,h3,h4,p{margin:0}
+[hidden],html:lang(en) [lang="pt-BR"],html:lang(pt) [lang=en]{display:none!important}
+a,button,summary{cursor:pointer;color:inherit;text-decoration:none}
+button{font:inherit;background:none;border:0;padding:0}
+:focus-visible{outline:3px dashed currentColor;outline-offset:4px}
+.wrap{width:min(88%,1370px);margin:auto}
+header,nav,.logo,.langs,.who,.actions,.btn,.link,.controls,.steps,footer,.links,.slots{display:flex;align-items:center}
+header,footer{justify-content:space-between;min-height:88px}
+.logo{font-size:30px;letter-spacing:-1.8px;font-weight:850;gap:6px;min-height:44px}
+.logo svg{width:43px;fill:currentColor}
+nav,.links,.actions{gap:clamp(18px,2.4vw,44px);font-weight:650}
+nav a,.langs button,.link,.links a,.case a,.controls a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;min-width:44px}
+nav a:hover,.links a:hover,.link:hover,.controls a:hover,.case a:hover{text-decoration:underline;text-underline-offset:5px}
+.langs{font-size:14px;font-weight:650;border:1.6px solid;border-radius:40px;gap:2px}
+.langs button{border-radius:50%}
+.langs button[aria-pressed=true]{background:var(--ink);color:white}
+#stage{background:var(--sun);transition:background .55s var(--ease)}
+#stage[data-index="1"]{background:var(--lilac)}
+#stage[data-index="2"]{background:var(--mint)}
+.hero{display:grid;grid-template-columns:55% 45%;align-items:center;min-height:clamp(590px,calc(100svh - 190px),870px);padding-block:3.4vw}
+.who{gap:12px;font-weight:670;font-size:clamp(16px,1.25vw,21px);letter-spacing:-.03em}
+.who img{object-fit:cover;object-position:50% 30%;border-radius:50%;filter:grayscale(1);border:2px solid}
+h1,h2,h3{font-weight:770;line-height:.98;letter-spacing:-.066em;text-wrap:balance}
+.scene h2,h1{font-size:clamp(46px,5.95vw,93px);margin:26px 0 24px}
+p{font-size:clamp(17px,1.45vw,22px);line-height:1.48;letter-spacing:-.02em;max-width:48ch}
+.intro p{max-width:44ch}
+.actions{margin-top:32px;flex-wrap:wrap}
+.btn,.link{gap:14px;font-size:17px;font-weight:700}
+.btn,.demo>button{background:var(--ink);color:white;border-radius:90px;padding:18px 25px;display:inline-flex;align-items:center;transition:background .2s var(--ease)}
+.btn:hover,.demo>button:hover{background:#40364c}
+.arrow{width:21px;height:21px;flex:none;transition:transform .2s}
+.btn:hover .arrow{transform:translate(2px,-2px)}
+.link:hover .arrow{transform:translateY(3px)}
+.scene>.btn{margin-top:30px}
+.intro{display:grid;align-items:center}
+.scene[hidden]{display:block!important;visibility:hidden;pointer-events:none;animation:none}
+.scene{grid-area:1/1;animation:enter .48s var(--ease)}
+@keyframes enter{from{opacity:0;transform:translateY(16px)}}
+.machine{width:106%;margin-left:-3%;overflow:visible}
+.gear,.chart,#stage:not([data-index="0"]) .symbol{display:none}
+[data-index="1"] .gear,[data-index="2"] .chart{display:block}
+.lid,.middle,.floor{transition:transform .68s var(--ease)}
+.lid{animation:assemble .8s var(--ease)}
+@keyframes assemble{from{transform:translateY(70px)}}
+[data-index="1"] .lid{transform:translate(24px,-15px)}
+[data-index="1"] .middle{transform:translateX(-42px)}
+[data-index="2"] .lid{transform:translateY(52px)}
+[data-index="2"] .middle{transform:translateY(26px)}
+.gear{transform-origin:203px 135px;animation:spin 1s var(--ease)}
+@keyframes spin{from{transform:rotate(-100deg)}}
+.chart{animation:grow .62s var(--ease);transform-origin:bottom;transform-box:fill-box}
+@keyframes grow{from{transform:scaleY(.1)}}
+.controls{border-top:1px solid #17160f66;gap:16px;padding:23px 0 28px;font-weight:650}
+.controls>button{width:50px;height:50px;border:1.6px solid;border-radius:50%;font:26px Arial;transition:background .18s,color .18s}
+.controls>button:hover{background:var(--ink);color:white;border-color:var(--ink)}
+.steps{gap:4px}
+.steps button{width:clamp(44px,5vw,86px);height:44px;display:grid;align-items:center}
+.steps button:before{content:"";background:var(--ink);height:4px;border-radius:3px;opacity:.23;transition:opacity .3s}
+.steps button[aria-pressed=true]:before,.steps button:hover:before{opacity:1}
+.count,.micro,.kicker,.num{font:600 14px/1.4 monospace}
+.controls a{margin-left:auto;gap:8px}
+body:not(.interactive) .demo,body:not(.interactive) nav a[href="#simulador"]{display:none}
+main>section{padding-block:var(--pad)}
+h2{font-size:clamp(42px,5.35vw,86px);margin:24px 0 44px}
+#projetos{background:var(--ink);color:var(--cream)}
+#projetos .kicker,.num,.case a{color:var(--sun)}
+details{border-top:1px solid #ffffff50}
+summary{display:flex;align-items:center;gap:3%;padding:26px 0;font-size:clamp(26px,3vw,48px);line-height:1.1;font-weight:650;letter-spacing:-.05em;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:400 36px/1 DM;margin-left:auto;transition:transform .25s}
+details[open] summary:after{transform:rotate(45deg)}
+small{font-size:16px;letter-spacing:0;font-weight:500}
+.case,.split{display:grid;grid-template-columns:1fr 1fr;gap:7%}
+.case{padding:20px 0 52px;align-items:center;animation:enter .38s var(--ease)}
+.case p,.offer p,.receipt p{font-size:18px}
+.case p,.about p{margin-bottom:16px}
+.case a,.about a{text-decoration:underline;text-underline-offset:4px}
+h3{font-size:clamp(26px,2.25vw,36px);margin-bottom:16px;letter-spacing:-.045em;line-height:1.07}
+.demo,.receipt{background:var(--lilac);padding:clamp(22px,3.6vw,58px);border-radius:26px;color:var(--ink)}
+.demo{display:grid;gap:24px;align-content:center;min-height:365px}
+.demo>button{justify-self:start;font-weight:650;min-height:48px}
+.rows div,.response{background:var(--cream);padding:12px 16px;border:2px solid;border-radius:10px;display:flex;justify-content:space-between;gap:8px;font-weight:650}
+.rows div+div{margin-top:6px}
+.rows .duplicate{background:#ff986f}
+.rows div{animation:enter .25s var(--ease)}
+.rows .done{display:flex!important;background:transparent;border-style:dashed;justify-content:center;font-size:0}
+.rows .done:before{content:"✓ URL repetida removida";font-size:16px}
+html:lang(en) .rows .done:before{content:"✓ Duplicate URL removed"}
+#projetos details:nth-of-type(2) .demo{background:var(--mint)}
+#projetos details:nth-of-type(3) .demo{background:var(--sun)}
+.response{flex-direction:column;padding:24px}
+.response strong,h4{font-size:clamp(28px,3vw,46px);letter-spacing:-.05em}
+.response.error{background:#ff986f}
+.slots{gap:8px}
+.slots button{border:2px solid;border-radius:8px;min-height:48px;flex:1;font-weight:650}
+.slots button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.offer+.offer{margin-top:30px;padding-top:30px;border-top:1px solid #17160f66}
+#simulador{background:var(--mint)}
+#simulador h2{margin-bottom:22px}
+.sliders{margin-top:28px}
+label{display:flex;justify-content:space-between;gap:12px;font-weight:650}
+output{font-weight:750}
+input{accent-color:var(--ink);cursor:pointer;width:100%;height:44px;margin:0 0 10px}
+.receipt{background:var(--cream);align-self:center;box-shadow:8px 8px 0 var(--ink);border:2px solid}
+.receipt strong{display:block;font-size:clamp(38px,5vw,78px);letter-spacing:-.06em;line-height:1;margin-top:26px}
+.bar{height:17px;background:#e9e4d8;border-radius:10px;margin:24px 0;overflow:hidden}
+.bar div{background:var(--ink);height:100%;transform-origin:left;transition:transform .32s var(--ease)}
+.receipt details{margin-top:24px;border-top:1px solid}
+.receipt summary{font-size:20px;padding:14px 0}
+#reset{min-height:44px;text-decoration:underline}
+.about{align-items:center}
+.about img{width:87%;height:auto;object-fit:cover;aspect-ratio:4/5;border-radius:48% 48% 14px 14px;filter:grayscale(1)}
+.about a{display:inline-flex;min-height:44px;align-items:center}
+#contato,footer{background:var(--sun)}
+#contato h2{font-size:clamp(54px,8vw,124px);margin-bottom:24px}
+footer{padding-inline:6%}
+@media(max-width:980px){
+ nav{gap:14px;font-size:14px}
+ .actions{gap:16px}
+ .btn,.link{font-size:15px;gap:8px}
+ .btn{padding:16px 18px}
+ .case,.split{gap:5%}
+ .wrap{width:91%}
+}
+@media(max-width:800px){
+ .wrap{width:89%}
+ header{flex-wrap:wrap;padding-top:12px;gap:6px}
+ .logo{font-size:25px}
+ .logo svg{width:35px}
+ nav{order:3;width:100%;justify-content:space-between;gap:4px;flex-wrap:wrap}
+ .hero,.case,.split{grid-template-columns:1fr;gap:36px}
+ .hero{padding:24px 0 10px;gap:12px}
+ .scene h2,h1{font-size:min(10.7vw,74px);margin:18px 0}
+ .who{font-size:15px}
+ .who img{width:38px;height:38px}
+ .actions{margin-top:22px}
+ .machine{width:min(88%,430px);margin:auto}
+ .controls{gap:10px;padding-block:12px 18px;justify-content:space-between}
+ .controls>button{width:44px;height:44px}
+ .controls a{display:none}
+ h2{margin-bottom:26px}
+ summary{display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;padding:22px 0}
+ summary small{grid-column:2;font-size:14px}
+ summary:after{grid-area:1/3/3/4}
+ .receipt summary{display:flex}
+ .demo{min-height:280px}
+ .about img{width:min(90%,380px);justify-self:center}
+ footer{flex-direction:column;padding-block:22px}
+}
+@media(max-width:420px){
+ nav{font-size:12px}
+ .actions{gap:12px}
+ .btn,.link{font-size:14px;gap:6px}
+ .arrow{width:17px}
+ .btn{padding:15px}
+ .who{font-size:14px}
+}
+@media(max-width:365px){nav{justify-content:center;gap:0 16px}.controls{gap:2px}.controls>button{flex:none}.steps{gap:0}.count{font-size:12px}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:after,*:before{animation:none!important;transition:none!important}
 }
-
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{
-  margin:0;
-  background:var(--ground);
-  color:var(--ink);
-  font-family:var(--sans);
-  font-size:clamp(1rem,.96rem + .22vw,1.1rem);
-  line-height:1.55;
-  -webkit-font-smoothing:antialiased;
-  -moz-osx-font-smoothing:grayscale;
-  overflow-x:hidden;
-}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-ul,ol{list-style:none;margin:0;padding:0}
-h1,h2,h3,h4,p{margin:0;overflow-wrap:break-word}
-h1,h2,h3{text-wrap:balance}
-::selection{background:var(--accent);color:var(--ground-2)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-
-/* ---------- grão ---------- */
-.grain{
-  position:fixed;inset:0;z-index:200;pointer-events:none;
-  opacity:.42;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.22'/></svg>");
-}
-
-/* ---------- utilidades ---------- */
-.mono{
-  font-family:var(--mono);font-weight:500;
-  font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;
-}
-.wrap{
-  width:100%;max-width:var(--maxw);
-  margin-inline:auto;
-  padding-inline:var(--gutter);
-}
-.rule{height:1px;background:var(--line);border:0;margin:0}
-
-/* ---------- spine (rail fixo) ---------- */
-.spine{
-  position:fixed;left:0;top:0;bottom:0;width:var(--spine);
-  z-index:90;display:none;
-  border-right:1px solid var(--line);
-  background:var(--ground);
-}
-.spine-inner{
-  position:absolute;inset:0;
-  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
-  padding-block:22px;
-}
-.spine-mark{
-  font-family:var(--mono);font-weight:500;font-size:.72rem;
-  letter-spacing:.1em;color:var(--ink);
-}
-.spine-now{
-  writing-mode:vertical-rl;
-  font-family:var(--mono);font-size:.68rem;letter-spacing:.22em;
-  text-transform:uppercase;color:var(--ink-2);
-  transition:color .4s var(--ease);
-}
-.spine-bar{
-  width:1px;flex:1;margin-block:18px;
-  background:var(--line);position:relative;
-}
-.spine-bar::after{
-  content:"";position:absolute;left:0;top:0;width:1px;height:var(--p,0%);
-  background:var(--accent);
-}
-@media (min-width:1080px){
-  .spine{display:block}
-  body{padding-left:var(--spine)}
-}
-
-/* ---------- nav ---------- */
-.nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:16px;
-  padding:12px var(--gutter);
-  background:rgba(228,229,223,.9);
-  background:color-mix(in srgb,var(--ground) 88%,transparent);
-  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
-  border-bottom:1px solid transparent;
-  transform:translateY(-102%);
-  transition:transform .5s var(--ease),border-color .5s var(--ease);
-}
-.nav.is-up{transform:none;border-bottom-color:var(--line)}
-@media (min-width:1080px){.nav{left:var(--spine)}}
-.nav-name{font-family:var(--display);font-weight:700;font-size:1rem;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:8px}
-.nav-links{display:none;gap:26px}
-@media (min-width:820px){.nav-links{display:flex}}
-.nav-links a{
-  font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--ink-2);padding-block:4px;position:relative;
-  transition:color .3s var(--ease);
-}
-.nav-links a::after{
-  content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--accent);
-  transition:width .35s var(--ease);
-}
-.nav-links a:hover{color:var(--ink)}
-.nav-links a:hover::after,.nav-links a[aria-current="true"]::after{width:100%}
-.nav-links a[aria-current="true"]{color:var(--ink)}
-
-.lang{
-  display:flex;align-items:center;gap:2px;
-  border:1px solid var(--line-strong);border-radius:999px;padding:2px;
-}
-.lang button{
-  font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;
-  padding:4px 10px;border-radius:999px;color:var(--ink-2);
-  transition:background .3s var(--ease),color .3s var(--ease);
-}
-.lang button[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
-
-/* ---------- seções ---------- */
-.sec{padding-block:clamp(76px,11vw,152px)}
-.sec-head{
-  position:relative;
-  display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;
-  padding-bottom:18px;border-bottom:1px solid var(--line);
-  margin-bottom:clamp(34px,5vw,64px);
-}
-.sec-head .mono{color:var(--ink-2)}
-.sec-title{
-  font-family:var(--display);
-  font-size:clamp(2.3rem,6.4vw,5.6rem);
-  font-weight:700;line-height:.95;letter-spacing:-.035em;
-  font-variation-settings:'wdth' 92,'opsz' 60;
-}
-
-/* ---------- hero ---------- */
-.hero{
-  position:relative;
-  padding-top:clamp(64px,11vw,132px);
-  padding-bottom:clamp(48px,7vw,96px);
-}
-.hero-grid{
-  display:grid;grid-template-columns:1fr;gap:clamp(28px,4vw,48px);
-  align-items:start;
-}
-@media (min-width:900px){
-  .hero-grid{grid-template-columns:minmax(0,1.4fr) minmax(260px,.9fr)}
-}
-.hero-top{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:14px 24px;flex-wrap:wrap;
-  margin-bottom:clamp(22px,3.4vw,40px);
-}
-.hero-eyebrow{
-  display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--ink-2);
-}
-.hero-eyebrow span{display:inline-flex;align-items:center;gap:9px}
-.hero-eyebrow span::before{
-  content:"";width:5px;height:5px;background:var(--accent);border-radius:50%;
-}
-.hero-name{
-  position:relative;
-  font-family:var(--display);
-  font-size:clamp(3.8rem,22vw,18rem);
-  line-height:.82;font-weight:800;letter-spacing:-.05em;
-  font-variation-settings:'wdth' 88,'opsz' 96;
-  margin:0 calc(-1 * var(--gutter)) clamp(24px,3.4vw,44px);
-  padding-inline:calc(var(--gutter) * .2);
-  overflow-wrap:normal;
-}
-.hero-name::before{
-  content:"";position:absolute;z-index:-1;
-  left:0;right:0;top:9%;bottom:7%;
-  background:var(--accent);
-}
-.hero-name .ch{display:inline-block;will-change:transform}
-.hero-thesis{
-  font-size:clamp(1.15rem,1.9vw,1.6rem);
-  line-height:1.34;max-width:23ch;
-  letter-spacing:-.012em;
-}
-.hero-thesis em{font-style:italic;color:var(--accent)}
-.hero-sub{
-  margin-top:18px;max-width:46ch;color:var(--ink-2);
-  font-size:.98rem;line-height:1.6;
-}
-
-.hero-figure-wrap{
-  position:relative;justify-self:center;width:100%;max-width:400px;
-  border:6px solid var(--ink);
-  box-shadow:14px 14px 0 var(--accent);
-}
-@media (min-width:900px){
-  .hero-figure-wrap{margin-top:clamp(-64px,-5vw,-24px);transform:rotate(2.5deg)}
-}
-.hero-figure{
-  position:relative;margin:0;width:100%;
-  aspect-ratio:3 / 4;overflow:hidden;
-  clip-path:inset(0% 0% 0% 0%);
-  isolation:isolate;
-}
-.hero-figure img{
-  position:absolute;left:0;right:0;top:-7%;
-  width:100%;height:114%;object-fit:cover;object-position:50% 20%;
-  filter:grayscale(1) contrast(1.05);
-}
-
-.hero-meta{
-  margin-top:clamp(40px,6vw,72px);
-  border-top:1px solid var(--line-strong);
-}
-.hero-meta dl{
-  margin:0;display:grid;grid-template-columns:1fr;
-}
-@media (min-width:680px){.hero-meta dl{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:1000px){.hero-meta dl{grid-template-columns:repeat(4,1fr)}}
-.meta-row{
-  padding:16px 0 18px;border-bottom:1px solid var(--line);
-  display:flex;flex-direction:column;gap:5px;
-}
-@media (min-width:680px){
-  .meta-row{padding-right:22px}
-  .meta-row + .meta-row{border-left:1px solid var(--line);padding-left:22px}
-}
-@media (min-width:680px) and (max-width:999px){
-  .meta-row:nth-child(odd){border-left:0;padding-left:0}
-}
-.meta-row dt{color:var(--ink-2);font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
-.meta-row dd{margin:0;font-size:.98rem;font-weight:500;line-height:1.35}
-.meta-row dd .accent{color:var(--accent)}
-
-.hero-cta{
-  margin-top:clamp(30px,4vw,44px);
-  display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;
-}
-.btn{
-  display:inline-flex;align-items:center;gap:10px;
-  font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
-  padding:13px 22px;border:1px solid var(--ink);
-  transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease);
-}
-.btn:hover{background:var(--ink);color:var(--ground)}
-.btn-accent{border-color:var(--accent);background:var(--accent);color:var(--ground-2)}
-.btn-accent:hover{background:var(--ink);border-color:var(--ink);color:var(--ground)}
-.btn svg{width:12px;height:12px;flex:none}
-
-/* ---------- método (escuro, pinado) ---------- */
-.metodo{background:var(--void);color:var(--on-void)}
-.metodo .sec-head{border-bottom-color:var(--void-line)}
-.metodo .sec-head .mono{color:var(--on-void-2)}
-.metodo-intro{
-  max-width:52ch;color:var(--on-void-2);
-  font-size:clamp(1rem,1.25vw,1.15rem);line-height:1.62;
-  margin-bottom:clamp(34px,5vw,58px);
-}
-.metodo-intro strong{color:var(--on-void);font-weight:500}
-.principios{
-  display:flex;flex-direction:column;gap:clamp(28px,4vw,44px);
-}
-.principio{
-  display:grid;grid-template-columns:auto 1fr;gap:16px 20px;align-items:start;
-  padding-bottom:clamp(24px,3vw,36px);
-  border-bottom:1px solid var(--void-line);
-}
-.principio:last-child{border-bottom:0;padding-bottom:0}
-@media (min-width:820px){
-  .principio{grid-template-columns:52px minmax(0,1fr) minmax(0,1.5fr);gap:0 clamp(24px,3vw,48px);align-items:baseline}
-}
-.principio-n{
-  font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;
-  color:var(--accent-void);padding-top:.45em;
-}
-.principio-t{
-  font-family:var(--display);
-  font-size:clamp(1.3rem,2.5vw,1.95rem);
-  font-weight:600;line-height:1.05;letter-spacing:-.025em;
-  font-variation-settings:'wdth' 92;
-  grid-column:2 / -1;
-  overflow-wrap:normal;hyphens:none;
-}
-@media (min-width:820px){.principio-t{grid-column:2}}
-.principio-d{
-  grid-column:1 / -1;color:var(--on-void-2);max-width:56ch;
-  font-size:.98rem;line-height:1.62;
-}
-@media (min-width:820px){.principio-d{grid-column:3}}
-.principio-d b{color:var(--on-void);font-weight:500}
-
-.metodo-quote{
-  margin-top:clamp(48px,7vw,86px);
-  padding-top:clamp(28px,4vw,42px);
-  border-top:1px solid var(--void-line);
-  display:grid;gap:14px;
-}
-.metodo-quote q{
-  font-family:var(--display);
-  font-size:clamp(1.5rem,4vw,3rem);
-  font-weight:600;line-height:1.06;letter-spacing:-.035em;
-  font-variation-settings:'wdth' 90,'opsz' 60;
-  quotes:'\201C' '\201D';
-  max-width:20ch;
-}
-.metodo-quote figcaption{color:var(--on-void-2);font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
-
-/* ---------- projetos ---------- */
-.proj{
-  border-top:1px solid var(--line-strong);
-  padding-block:clamp(32px,4.4vw,54px);
-}
-.proj:last-of-type{border-bottom:1px solid var(--line-strong)}
-.proj-top{
-  display:grid;gap:10px 32px;align-items:baseline;
-  grid-template-columns:1fr;
-  margin-bottom:22px;
-}
-@media (min-width:820px){
-  .proj-top{grid-template-columns:minmax(0,1fr) auto}
-}
-@media (min-width:820px){
-  .proj:nth-child(even) .proj-top{grid-template-columns:auto minmax(0,1fr)}
-  .proj:nth-child(even) .proj-kind{justify-self:end}
-}
-.proj:nth-child(even) .stamp-mini{transform:rotate(3deg)}
-.proj-name{
-  font-family:var(--display);
-  font-size:clamp(1.9rem,5.2vw,4.2rem);
-  font-weight:700;line-height:.98;letter-spacing:-.038em;
-  font-variation-settings:'wdth' 90,'opsz' 60;
-  display:inline-flex;align-items:baseline;gap:14px;flex-wrap:wrap;
-}
-.proj-name a{position:relative;color:inherit}
-.proj-name a::after{
-  content:"";position:absolute;left:0;bottom:.06em;height:2px;width:0;background:var(--accent);
-  transition:width .4s var(--ease);
-}
-.proj-name a:hover{color:var(--accent)}
-.proj-name a:hover::after{width:100%}
-.proj-kind{color:var(--ink-2);font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
-.proj-line{
-  max-width:60ch;color:var(--ink-2);margin-bottom:26px;
-  font-size:1rem;line-height:1.6;
-}
-.proj-line b{color:var(--ink);font-weight:500}
-
-.dre{
-  display:grid;gap:0;grid-template-columns:1fr;
-  border:1px solid var(--line);background:var(--ground-2);
-}
-@media (min-width:900px){.dre{grid-template-columns:repeat(3,1fr)}}
-.dre-cell{padding:18px 20px 20px;border-bottom:1px solid var(--line);clip-path:polygon(0 12px,12px 0,100% 0,100% 100%,0 100%)}
-.dre-cell:last-child{border-bottom:0}
-@media (min-width:900px){
-  .dre-cell{border-bottom:0;border-right:1px solid var(--line)}
-  .dre-cell:last-child{border-right:0}
-}
-.dre-cell h4{
-  font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--accent);margin-bottom:9px;font-weight:500;
-}
-.dre-cell p{font-size:.94rem;line-height:1.58;color:var(--ink)}
-.dre-cell.is-risk h4{color:var(--ink-2)}
-
-.proj-stack{
-  margin-top:20px;display:flex;flex-wrap:wrap;gap:7px 9px;
-}
-.proj-stack li{
-  font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;
-  color:var(--ink-2);
-  padding:5px 10px;border:1px solid var(--line);
-}
-.proj-note{
-  margin-top:14px;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;
-  color:var(--ink-2);
-}
-
-.outros{
-  margin-top:clamp(34px,4.6vw,56px);
-  display:grid;gap:14px;
-}
-.outros-h{color:var(--ink-2)}
-.outros-list{display:flex;flex-wrap:wrap;gap:8px 10px}
-.outros-list a{
-  font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;
-  padding:7px 12px;border:1px solid var(--line);color:var(--ink-2);
-  transition:color .3s var(--ease),border-color .3s var(--ease);
-}
-.outros-list a:hover{color:var(--accent);border-color:var(--accent)}
-
-/* ---------- ferramentas ---------- */
-.sec-note{max-width:58ch;color:var(--ink-2);margin-bottom:clamp(30px,4vw,48px);line-height:1.62}
-.tools{
-  display:grid;grid-template-columns:1fr;gap:0;
-  border-top:1px solid var(--line-strong);
-}
-@media (min-width:840px){.tools{grid-template-columns:repeat(3,1fr)}}
-.tool-col{padding:24px 0 28px;border-bottom:1px solid var(--line)}
-@media (min-width:840px){
-  .tool-col{padding:26px 26px 30px 0;border-bottom:0}
-  .tool-col + .tool-col{border-left:1px solid var(--line);padding-left:26px}
-}
-.tool-col h3{
-  font-family:var(--display);font-size:1.12rem;font-weight:600;letter-spacing:-.02em;
-  margin-bottom:4px;
-}
-.tool-col .tool-sub{color:var(--ink-2);font-size:.86rem;line-height:1.5;margin-bottom:16px}
-.tool-col ul{display:flex;flex-direction:column;gap:0}
-.tool-col li{
-  font-family:var(--mono);font-size:.8rem;letter-spacing:.02em;
-  padding:7px 0;border-bottom:1px dotted var(--line);
-}
-.tool-col li:last-child{border-bottom:0}
-.tool-col.is-prod{
-  background:var(--accent);color:var(--ground-2);
-  padding:22px 22px 26px;margin-top:-1px;
-}
-@media (min-width:840px){.tool-col.is-prod{padding:24px 26px 30px;margin:-1px 0 0}}
-.tool-col.is-prod h3{color:var(--ground-2)}
-.tool-col.is-prod .tool-sub{color:rgba(238,239,234,.78)}
-.tool-col.is-prod li{color:var(--ground-2);border-bottom-color:rgba(238,239,234,.28)}
-
-/* ---------- sobre ---------- */
-.sobre-grid{
-  display:grid;grid-template-columns:1fr;gap:clamp(28px,4vw,56px);align-items:start;
-}
-@media (min-width:900px){
-  .sobre-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
-}
-.sobre-fig{
-  position:relative;max-width:420px;clip-path:inset(0% 0% 0% 0%);isolation:isolate;
-  border:6px solid var(--ink);
-  box-shadow:14px 14px 0 var(--accent);
-}
-@media (min-width:900px){
-  .sobre-fig{margin-top:-20px;transform:rotate(-1.2deg)}
-}
-.sobre-fig img{width:100%;filter:grayscale(1) contrast(1.04)}
-.sobre-fig figcaption{
-  margin-top:10px;font-family:var(--mono);font-size:.66rem;letter-spacing:.13em;
-  text-transform:uppercase;color:var(--ink-2);
-}
-.sobre-body{display:grid;gap:18px}
-.sobre-body p{max-width:58ch;line-height:1.66}
-.sobre-lead{
-  font-family:var(--display);
-  font-size:clamp(1.3rem,2.4vw,1.85rem);
-  font-weight:500;line-height:1.24;letter-spacing:-.022em;
-  max-width:26ch;
-}
-.sobre-body .accent{color:var(--accent)}
-
-/* ---------- contato ---------- */
-.contato{background:var(--accent);color:var(--ground-2)}
-.contato .sec-head{border-bottom-color:rgba(238,239,234,.35)}
-.contato .sec-head .mono{color:rgba(238,239,234,.78)}
-.contato .sec-index{-webkit-text-stroke-color:rgba(238,239,234,.4)}
-.contato-lead{
-  max-width:34ch;
-  font-family:var(--display);
-  font-size:clamp(1.8rem,4.6vw,3.6rem);
-  font-weight:600;line-height:1.1;letter-spacing:-.03em;
-  margin-bottom:clamp(30px,4vw,48px);
-}
-.contato-links{display:grid;gap:0;border-top:1px solid rgba(238,239,234,.35)}
-.clink{
-  display:flex;align-items:baseline;justify-content:space-between;gap:18px;flex-wrap:wrap;
-  padding:19px 0;border-bottom:1px solid rgba(238,239,234,.35);
-  transition:padding-left .4s var(--ease),color .35s var(--ease);
-}
-.clink:hover{padding-left:14px;color:var(--ink)}
-.clink-k{font-family:var(--mono);font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(238,239,234,.78);flex:none}
-.clink-v{
-  font-family:var(--display);font-size:clamp(1.05rem,2.2vw,1.7rem);
-  font-weight:500;letter-spacing:-.022em;word-break:break-word;
-}
-
-.footer{
-  background:var(--void);color:var(--on-void-2);
-  padding-block:26px 34px;
-  border-top:1px solid var(--void-line);
-}
-.footer-in{
-  display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;align-items:center;
-  font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;
-}
-
-/* ---------- assinatura visual: dossiê ----------
-   Fotos em duotone tinta→ultramarino, marcas de registro fixas nos
-   cantos, numerais-fantasma atrás dos títulos de seção (estendem a
-   numeração 01-06 do Método) e cantos cortados nas células DRE. */
-.mark{display:block;flex:none}
-
-.crop-marks{position:fixed;inset:0;z-index:150;pointer-events:none}
-.crop{position:absolute;width:16px;height:16px}
-.crop-tl{top:14px;left:14px;border-top:1.5px solid #fff;border-left:1.5px solid #fff;mix-blend-mode:difference}
-.crop-tr{top:14px;right:14px;border-top:1.5px solid #fff;border-right:1.5px solid #fff;mix-blend-mode:difference}
-.crop-bl{bottom:14px;left:14px;border-bottom:1.5px solid #fff;border-left:1.5px solid #fff;mix-blend-mode:difference}
-.crop-br{bottom:14px;right:14px;border-bottom:1.5px solid #fff;border-right:1.5px solid #fff;mix-blend-mode:difference}
-@media (min-width:1080px){
-  .crop-tl,.crop-bl{left:calc(var(--spine) + 14px)}
-}
-
-.stamp{
-  display:inline-flex;align-items:center;gap:8px;
-  color:var(--accent);border:1.5px solid currentColor;
-  padding:7px 14px 7px 12px;
-  font-family:var(--mono);font-weight:500;font-size:.68rem;
-  letter-spacing:.16em;text-transform:uppercase;
-  transform:rotate(-2.5deg);
-  clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%);
-}
-.stamp::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
-.stamp-mini{font-size:.6rem;padding:5px 10px 5px 9px;gap:6px;transform:rotate(-3deg)}
-
-.sec-index{
-  display:none;
-  position:absolute;right:0;bottom:-.1em;
-  font-family:var(--mono);font-weight:700;
-  font-size:clamp(2.6rem,7vw,5.5rem);
-  line-height:1;letter-spacing:-.02em;
-  color:transparent;-webkit-text-stroke:1px var(--line-strong);
-  z-index:-1;pointer-events:none;opacity:.9;
-}
-@supports not (-webkit-text-stroke:1px black){
-  .sec-index{color:var(--line-strong);opacity:.45}
-}
-.metodo .sec-index{-webkit-text-stroke-color:var(--void-line)}
-@media (min-width:760px){.sec-index{display:block}}
-
-.hero-figure::after,.sobre-fig::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(160deg,var(--ink) 10%,var(--accent) 100%);
-  mix-blend-mode:color;
-}
-
-@media (prefers-reduced-motion:reduce){
-  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
-}
-
-/* ---------- i18n ----------
-   Fica no fim de propósito: precisa vencer qualquer regra de display
-   declarada acima (ex.: .hero-eyebrow span{display:inline-flex}). */
-html body [lang="en"]{display:none}
-html[data-lang="en"] body [lang="pt-BR"]{display:none}
-html[data-lang="en"] body [lang="en"]{display:revert}
 </style>
 </head>
 <body>
-
-<div class="grain" aria-hidden="true"></div>
-
-<div class="crop-marks" aria-hidden="true">
-  <span class="crop crop-tl"></span>
-  <span class="crop crop-tr"></span>
-  <span class="crop crop-bl"></span>
-  <span class="crop crop-br"></span>
-</div>
-
-<aside class="spine" aria-hidden="true">
-  <div class="spine-inner">
-    <span class="spine-mark"><svg class="mark" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M3 3 L10 17 L17 3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></span>
-    <span class="spine-bar"></span>
-    <span class="spine-now" id="spineNow">início</span>
-  </div>
-</aside>
-
-<header class="nav" id="nav">
-  <a class="nav-name" href="#top"><svg class="mark" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M3 3 L10 17 L17 3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>Valério</a>
-  <nav class="nav-links" aria-label="Seções">
-    <a href="#metodo"><span lang="pt-BR">Método</span><span lang="en">Method</span></a>
+<div id="stage" data-index="0"><header class="wrap" id="inicio">
+  <a class="logo" href="#inicio"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M0 6h10l9 25-2 5h-6zM28 6h11L24 36h-6z"/></svg>Valério</a>
+  <nav>
     <a href="#projetos"><span lang="pt-BR">Projetos</span><span lang="en">Projects</span></a>
-    <a href="#ferramentas"><span lang="pt-BR">Ferramentas</span><span lang="en">Tools</span></a>
+    <a href="#metodo"><span lang="pt-BR">Consultoria</span><span lang="en">Consulting</span></a>
+    <a href="#simulador"><span lang="pt-BR">Simulador</span><span lang="en">Calculator</span></a>
     <a href="#sobre"><span lang="pt-BR">Sobre</span><span lang="en">About</span></a>
     <a href="#contato"><span lang="pt-BR">Contato</span><span lang="en">Contact</span></a>
   </nav>
-  <div class="lang" role="group" aria-label="Idioma / Language">
-    <button type="button" id="langPt" data-lang-btn="pt" aria-pressed="true">PT</button>
-    <button type="button" id="langEn" data-lang-btn="en" aria-pressed="false">EN</button>
+  <div class="langs" hidden>
+    <button aria-label="Português" data-language="pt-BR">PT</button>
+    <button aria-label="English" data-language="en">EN</button>
   </div>
 </header>
+<div class="hero wrap"><div class="intro" aria-live="polite"><div class="scene">
+      <div class="who"><img width="46" height="46" alt="Valério" src="assets/hero.webp"><span lang="pt-BR">Valério · Consultor de tecnologia</span><span lang="en">Valério · Technology consultant</span></div>
+      <h1><span lang="pt-BR">Crio produtos<br>digitais com<br>visão de negócio.</span><span lang="en">I build digital<br>products with<br>business in mind.</span>
 
+      </h1>
+      <p><span lang="pt-BR">Sou empreendedor. Ajudo empresas a testar novas ideias, lançar produtos e automatizar o trabalho que consome tempo e dinheiro.</span><span lang="en">I’m an entrepreneur helping founders test ideas, launch products and automate daily work to grow sales and cut costs.</span></p>
+      <div class="actions">
+        <a class="btn" href="#contato"><span lang="pt-BR">Vamos conversar</span><span lang="en">Let’s talk</span> <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+        <a class="link" href="#projetos"><span lang="pt-BR">Ver projetos</span><span lang="en">View projects</span> <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+      </div>
+    </div>
+
+ <div class="scene" hidden>
+  <div class="who">02 / <span lang="pt-BR">Automação</span><span lang="en">Automation</span></div>
+  <h2><span lang="pt-BR">Onde sua equipe<br>perde tempo?</span><span lang="en">Where does your<br>team lose time?</span></h2>
+  <p><span lang="pt-BR">Se a mesma informação precisa ser digitada em dois sistemas, começo por aí. Mapeio as repetições e conecto as ferramentas que você já usa.</span><span lang="en">When the same data has to be typed into two systems, that’s where I start. I map the repeated steps and connect the tools you already use.</span></p>
+  <a class="btn" href="#metodo"><span lang="pt-BR">Conhecer a consultoria</span><span lang="en">Explore consulting</span> <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+ </div>
+ <div class="scene" hidden>
+  <div class="who">03 / <span lang="pt-BR">Retorno</span><span lang="en">Payback</span></div>
+  <h2><span lang="pt-BR">Quando a conta<br>fecha?</span><span lang="en">When does it<br>pay off?</span></h2>
+  <p><span lang="pt-BR">Economizar uma hora por dia parece ótimo. Mas quanto custa manter a solução? Faça uma estimativa com os números da sua operação.</span><span lang="en">Saving an hour a day sounds great. How much does the solution cost to maintain? Try an estimate with your own numbers.</span></p>
+  <a class="btn" href="#simulador"><span lang="pt-BR">Simular o retorno</span><span lang="en">Estimate payback</span> <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+ </div>
+</div><svg class="machine" viewBox="0 0 600 540" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+ <defs>
+  <path id="plate" d="M115 147Q91 135 115 122L278 34Q300 22 322 34L485 122Q509 135 485 147L322 236Q300 248 278 236Z"/>
+  <path id="edge" d="M103 135v29q0 8 12 14l163 89q22 12 44 0l163-89q12-6 12-14v-29"/>
+  <path id="spark" fill="currentColor" stroke="none" d="M0-33Q3-3 28 0Q3 3 0 33Q-3 3-28 0Q-3-3 0-33"/>
+  <g id="cube"><path d="M0 0l34-19L68 0v40L34 59 0 40Z" fill="#fffbea"/><path d="M0 0l34 19L68 0v40L34 59V19" fill="currentColor"/></g>
+  <g id="ribs"><path d="M0 0v13m8-9v13m8-9v13m8-9v13m8-9v13m8-8v12" /></g>
+  <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.45" stroke="none" fill="currentColor"/></pattern>
+ </defs>
+ <g stroke-width="2" stroke-dasharray="6 8">
+  <path d="M40 199L533 468M63 453L565 179M135 107V368M465 104V368M300 177V465"/>
+ </g>
+ <use href="#spark" x="82" y="87"/><use href="#spark" transform="translate(117 54) scale(.45)"/>
+ <use href="#spark" transform="translate(531 379) scale(.8)"/>
+ <use href="#spark" transform="translate(204 461) scale(.46)"/>
+ <use href="#cube" transform="translate(490 69) scale(.82)"/>
+ <use href="#cube" transform="translate(35 374) scale(.89)"/>
+ <use href="#plate" y="260" x="12" fill="url(#dots)" stroke="none"/>
+ <g class="floor">
+  <use href="#edge" y="220" fill="#17160f"/>
+  <use href="#plate" y="220" fill="#fffbea"/>
+  <use href="#plate" transform="translate(30 234) scale(.90)" fill="url(#dots)" stroke-width="2"/>
+  <g fill="#fffbea" stroke="none" transform="matrix(1 .54 0 1 136 387)"><circle r="5"/><circle cx="17" r="5"/><circle cx="34" r="5"/></g>
+  <use href="#ribs" transform="translate(451 394) scale(-1 1)" stroke="#fffbea"/>
+ </g>
+ <g class="middle">
+  <use href="#edge" y="113" fill="#ff692e"/>
+  <use href="#plate" y="113" fill="#ff9255"/>
+  <path d="M300 356v30"/>
+  <use href="#ribs" transform="translate(137 275)"/>
+  <use href="#ribs" transform="translate(189 303)"/>
+  <path d="M365 336l52-28" stroke-width="9"/>
+  <use href="#plate" transform="translate(33 128) scale(.89)" stroke-width="2"/>
+  <path d="M195 253l102 54 105-56M300 305l-1-80" stroke-width="9"/>
+ </g>
+ <g stroke-width="2.4" stroke-dasharray="4 7"><path d="M117 176v67m366-67v67M300 269v85M117 290v65m366-65v65M300 386v76"/></g>
+ <g class="lid">
+  <use href="#edge" fill="#fffbea"/>
+  <path d="M300 245v28l185-95q12-7 12-14v-29" fill="currentColor"/>
+  <use href="#plate" fill="#fffbea"/>
+  <use href="#ribs" transform="translate(140 170)"/>
+  <g transform="matrix(1 -.54 .92 .5 -28 176)">
+   <path d="M109 59h55l44 125-11 26h-34zM242 59h56l-76 151h-19z" fill="currentColor" stroke="none" class="symbol"/>
+   <g class="gear" stroke-width="28"><circle cx="203" cy="135" r="58"/><circle cx="203" cy="135" r="80" stroke-dasharray="25.13 25.13" stroke-linecap="butt"/><circle cx="203" cy="135" r="11"/></g>
+   <path class="chart" d="M128 197v-38m50 38v-77m50 77V98m50 99V50" stroke-width="32" stroke-linecap="butt"/>
+  </g>
+  <path d="M228 214l27 14" stroke-width="7"/>
+ </g>
+ <path d="M497 273c90-50 100 41 27 49l-16 2m12-17-12 17 18 8M101 308C-3 326 2 248 62 255l14 3m-17 9 17-9-9-17" stroke-width="3.5"/>
+</svg>
+
+</div>
+<div class="controls wrap" hidden>
+ <button aria-label="Anterior" id="prev">←</button>
+ <span class="count">01 / 03</span>
+ <div class="steps"><button aria-label="Produto" aria-pressed="true"></button><button aria-label="Automação"></button><button aria-label="Retorno"></button></div>
+ <button aria-label="Próximo" id="next">→</button>
+ <a href="#projetos"><span lang="pt-BR">Explorar</span><span lang="en">Explore</span> ↓</a>
+</div>
+</div>
 <main>
-
-  <!-- ============ HERO ============ -->
-  <section class="hero wrap" id="top">
-    <div class="hero-top">
-      <p class="hero-eyebrow mono">
-        <span lang="pt-BR">Rio de Janeiro, Brasil</span><span lang="en">Rio de Janeiro, Brazil</span>
-        <span lang="pt-BR">Ciência da Computação · UERJ</span><span lang="en">Computer Science · UERJ</span>
-        <span lang="pt-BR">Backend Python &amp; Dados</span><span lang="en">Python Backend &amp; Data</span>
-      </p>
-      <div class="lang" role="group" aria-label="Idioma / Language">
-        <button type="button" id="langPtHero" data-lang-btn="pt" aria-pressed="true">PT</button>
-        <button type="button" id="langEnHero" data-lang-btn="en" aria-pressed="false">EN</button>
-      </div>
+<section id="projetos">
+ <div class="wrap">
+ <div class="kicker">01 / <span lang="pt-BR">Portfólio</span><span lang="en">Portfolio</span></div>
+ <h2><span lang="pt-BR">Projetos por dentro.</span><span lang="en">Inside the projects.</span></h2>
+<details open><summary><span class="num">01</span>Job Market Monitor<small><span lang="pt-BR">Automação e dados</span><span lang="en">Automation and data</span></small></summary><div class="case"><div><div>
+          <h3><span lang="pt-BR">Quantas vagas são realmente novas?</span><span lang="en">How many listings are actually new?</span></h3>
+          <p><span lang="pt-BR">Na minha busca por vagas em dados, eu encontrava o mesmo anúncio em dois sites. Criei uma lista única para decidir onde me candidatar sem revisar a mesma vaga duas vezes.</span><span lang="en">While looking for data jobs, I kept seeing the same listings on two sites. I built a single list to decide where to apply without reviewing the same opening twice.</span></p>
+        </div>
+        <div>
+          <p><span lang="pt-BR">O coletor em Python consulta duas APIs, padroniza os dados e descarta URLs repetidas no SQLite antes de gerar o CSV. Para medir a economia de tempo, eu compararia os minutos gastos por vaga inédita com e sem a ferramenta.</span><span lang="en">A Python collector pulls from two APIs, standardizes the data and removes duplicate URLs in SQLite before exporting a CSV. To measure time savings, I’d compare minutes spent per new listing with and without the tool.</span></p>
+          <a href="https://github.com/vsys-val/job-market-monitor"><span lang="pt-BR">Ver no GitHub</span><span lang="en">View on GitHub</span> ↗</a>
+        </div>
+      </div><div class="demo"><div class="micro"><span lang="pt-BR">Exemplo interativo</span><span lang="en">Interactive example</span> · 01</div>
+ <div class="rows" aria-live="polite">
+  <div>Data Analyst <b>/01</b></div><div>BI Developer <b>/02</b></div><div class="duplicate">Data Analyst <b>/01</b></div><div class="done" hidden><span lang="pt-BR">✓ URL repetida removida</span><span lang="en">✓ Duplicate URL removed</span></div><div>Data Engineer <b>/03</b></div>
+ </div>
+ <button id="dedup"><span lang="pt-BR">Remover URL repetida</span><span lang="en">Remove duplicate URL</span></button></div></div></details>
+<details ><summary><span class="num">02</span>Merchant API<small><span lang="pt-BR">Comércio digital</span><span lang="en">E-commerce</span></small></summary><div class="case"><div><div>
+          <h3><span lang="pt-BR">O catálogo continua no ar?</span><span lang="en">Is the catalog still available?</span></h3>
+          <p><span lang="pt-BR">Uma falha no catálogo pode interromper uma venda. Na API de produtos e avaliações, combinei 127 testes automatizados com uma verificação diária da aplicação publicada.</span><span lang="en">A catalog outage can cost a sale. For this product and review API, I paired 127 automated tests with a daily check against the deployed service.</span></p>
+        </div>
+        <div>
+          <p><span lang="pt-BR">Também limitei o acesso da aplicação ao PostgreSQL. Só a rotina de migração usa permissões administrativas. Para acompanhar a experiência de compra, eu mediria a taxa de erro nas consultas de produtos.</span><span lang="en">I also limited the application’s PostgreSQL permissions. Only migrations use admin privileges. To monitor the shopping experience, I’d track the error rate for product lookups.</span></p>
+          <a href="https://github.com/vsys-val/fastapi-merchant-app"><span lang="pt-BR">Ver no GitHub</span><span lang="en">View on GitHub</span> ↗</a>
+        </div>
+      </div><div class="demo"><div class="micro"><span lang="pt-BR">Exemplo interativo</span><span lang="en">Interactive example</span> · 02</div>
+ <div class="response" aria-live="polite"><code>GET /products</code><strong>200 OK</strong><span><span lang="pt-BR">Catálogo disponível</span><span lang="en">Catalog available</span></span></div>
+ <button id="test"><span lang="pt-BR">Simular falha</span><span lang="en">Simulate outage</span></button></div></div></details>
+<details ><summary><span class="num">03</span>ForHouse<small><span lang="pt-BR">Serviços domésticos · UERJ</span><span lang="en">Home services · UERJ</span></small></summary><div class="case"><div><div>
+          <h3><span lang="pt-BR">O cliente consegue agendar sozinho?</span><span lang="en">Can customers book on their own?</span></h3>
+          <p><span lang="pt-BR">Na UERJ, trabalhei em equipe numa plataforma que conecta clientes e prestadores de serviços domésticos. Criamos um protótipo navegável de 18 telas e uma API em Spring Boot.</span><span lang="en">At UERJ, I worked on a team building a platform for customers and home service providers. We built an interactive 18-screen prototype and a Spring Boot API.</span></p>
+        </div>
+        <p><span lang="pt-BR">A API guarda a situação de cada agendamento em uma única coluna. O próximo teste que eu faria seria observar quantas pessoas conseguem concluir um pedido sem ajuda e onde as demais desistem.</span><span lang="en">The API stores each booking’s status in one column. My next test would be to see how many people can complete a request without help and where the others drop off.</span></p>
+      </div><div class="demo"><div class="micro"><span lang="pt-BR">Exemplo interativo</span><span lang="en">Interactive example</span> · 03</div>
+ <h4><span lang="pt-BR">Agendar limpeza</span><span lang="en">Book cleaning</span></h4>
+ <div class="slots"><button aria-pressed="true">09:00</button><button aria-pressed="false">13:00</button><button aria-pressed="false">16:00</button></div>
+ <output><span lang="pt-BR">Horário escolhido</span><span lang="en">Selected time</span> · 09:00</output></div></div></details>
+</div></section>
+<section id="metodo" class="split wrap">
+    <div>
+      <div class="kicker">02 / <span lang="pt-BR">Consultoria</span><span lang="en">Consulting</span></div>
+      <h2><span lang="pt-BR">Onde vale investir em tecnologia?</span><span lang="en">Where is technology worth the investment?</span></h2>
     </div>
-
-    <h1 class="hero-name" id="heroName">Valério</h1>
-
-    <div class="hero-grid">
-      <div>
-        <p class="hero-thesis">
-          <span lang="pt-BR">Escrevo backend em Python. Antes disso, escrevo <em>a pergunta</em> que o código precisa responder.</span>
-          <span lang="en">I write Python backends. Before that, I write down <em>the question</em> the code has to answer.</span>
-        </p>
-        <p class="hero-sub">
-          <span lang="pt-BR">Sétimo período de Ciência da Computação na UERJ, procurando estágio ou primeira vaga. Interessado na parte que a maioria pula: entender o negócio bem o suficiente para não construir a coisa errada com muita competência.</span>
-          <span lang="en">Seventh semester of Computer Science at UERJ, looking for an internship or a first role. Drawn to the part most people skip: understanding the business well enough not to build the wrong thing very competently.</span>
-        </p>
+    <div>
+      <div class="offer">
+        <h3><span lang="pt-BR">Testar a demanda</span><span lang="en">Test demand</span></h3>
+        <p><span lang="pt-BR">Quem pagaria por essa ideia? Definimos um público, uma oferta e um teste pequeno, como apresentar um protótipo e pedir uma reserva.</span><span lang="en">Who would pay for this idea? We define an audience, an offer and a small test, such as showing a prototype and asking for a reservation.</span></p>
       </div>
-
-      <div class="hero-figure-wrap">
-        <figure class="hero-figure" id="heroFig">
-          <img src="assets/hero.webp" width="1100" height="1466" alt="Valério" fetchpriority="high">
-        </figure>
+      <div class="offer">
+        <h3><span lang="pt-BR">Lançar a primeira versão</span><span lang="en">Launch a first version</span></h3>
+        <p><span lang="pt-BR">Escolhemos uma ação que o cliente precisa concluir, como fechar um pedido. Construo esse fluxo e definimos como acompanhar a conversão.</span><span lang="en">We pick one task a customer needs to complete, such as placing an order. I build that flow and we decide how to measure conversion.</span></p>
       </div>
-    </div>
-
-    <div class="hero-meta">
-      <dl>
-        <div class="meta-row">
-          <dt><span lang="pt-BR">Situação</span><span lang="en">Status</span></dt>
-          <dd><span class="accent"><span lang="pt-BR">Procurando estágio ou júnior</span><span lang="en">Open to internship / junior</span></span></dd>
-        </div>
-        <div class="meta-row">
-          <dt><span lang="pt-BR">Foco</span><span lang="en">Focus</span></dt>
-          <dd><span lang="pt-BR">Backend Python · Engenharia de dados</span><span lang="en">Python backend · Data engineering</span></dd>
-        </div>
-        <div class="meta-row">
-          <dt><span lang="pt-BR">Formação</span><span lang="en">Education</span></dt>
-          <dd><span lang="pt-BR">CC · UERJ, 7º período</span><span lang="en">CS · UERJ, 7th semester</span></dd>
-        </div>
-        <div class="meta-row">
-          <dt><span lang="pt-BR">Também escrevo</span><span lang="en">Also fluent in</span></dt>
-          <dd><span lang="pt-BR">Java · SQL · documentação que alguém lê</span><span lang="en">Java · SQL · documentation people read</span></dd>
-        </div>
-      </dl>
-    </div>
-
-    <div class="hero-cta">
-      <a class="btn btn-accent" href="#projetos">
-        <span lang="pt-BR">Ver projetos</span><span lang="en">See the work</span>
-      </a>
-      <a class="btn" href="https://github.com/vsys-val" target="_blank" rel="noopener">
-        GitHub
-        <svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 9L9 3M9 3H4.2M9 3v4.8"/></svg>
-      </a>
-      <a class="btn" href="mailto:versys.reggentia@gmail.com">
-        <span lang="pt-BR">Falar comigo</span><span lang="en">Get in touch</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- ============ MÉTODO ============ -->
-  <section class="sec metodo" id="metodo">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="mono"><span lang="pt-BR">Como eu trabalho</span><span lang="en">How I work</span></span>
-        <h2 class="sec-title"><span lang="pt-BR">Método</span><span lang="en">Method</span></h2>
-        <span class="sec-index" aria-hidden="true">01</span>
-      </div>
-
-      <p class="metodo-intro">
-        <span lang="pt-BR">Meu método cabe em seis linhas, e a ordem importa: cada uma só faz sentido depois da anterior. Não é filosofia. É o que eu faço antes de abrir o editor.</span>
-        <span lang="en">My method fits in six lines, and the order matters: each one only makes sense after the one before it. It isn't philosophy. It's what I do before opening the editor.</span>
-      </p>
-
-      <ol class="principios">
-        <li class="principio">
-          <span class="principio-n">01</span>
-          <h3 class="principio-t"><span lang="pt-BR">Problema antes da solução</span><span lang="en">Problem before solution</span></h3>
-          <p class="principio-d">
-            <span lang="pt-BR">Se ninguém consegue dizer qual dor está sendo resolvida, o projeto já começou torto. Eu pergunto até ficar chato. É mais barato ser chato na reunião de escopo do que na entrega.</span>
-            <span lang="en">If nobody can say which pain is being solved, the project already started crooked. I keep asking until it gets annoying. Being annoying in the scoping meeting is cheaper than being annoying at delivery.</span>
-          </p>
-        </li>
-        <li class="principio">
-          <span class="principio-n">02</span>
-          <h3 class="principio-t"><span lang="pt-BR">Risco antes do documento</span><span lang="en">Risk before paperwork</span></h3>
-          <p class="principio-d">
-            <span lang="pt-BR">Documento que não muda uma decisão é <b>decoração com frontmatter</b>. Primeiro identifico o que pode dar errado e quanto custa; o artefato existe pra endereçar isso, não pra encher pasta.</span>
-            <span lang="en">A document that changes no decision is <b>decoration with frontmatter</b>. First I name what can go wrong and what it costs; the artifact exists to address that, not to fill a folder.</span>
-          </p>
-        </li>
-        <li class="principio">
-          <span class="principio-n">03</span>
-          <h3 class="principio-t"><span lang="pt-BR">Métrica antes do MVP</span><span lang="en">Metric before MVP</span></h3>
-          <p class="principio-d">
-            <span lang="pt-BR">Entregar rápido é fácil. Entregar algo que dá pra <b>medir</b> depois é o que separa protótipo de produto. Se não dá pra dizer como saberemos que funcionou, ainda não é escopo.</span>
-            <span lang="en">Shipping fast is easy. Shipping something you can <b>measure</b> afterwards is what separates a prototype from a product. If we can't say how we'll know it worked, it isn't scope yet.</span>
-          </p>
-        </li>
-        <li class="principio">
-          <span class="principio-n">04</span>
-          <h3 class="principio-t"><span lang="pt-BR">Simples o bastante para aguentar</span><span lang="en">Simple enough to hold</span></h3>
-          <p class="principio-d">
-            <span lang="pt-BR">A solução certa é a mais simples que sustenta o problema real, não a mais elegante que eu saberia construir. Abstração que ninguém pediu é dívida técnica com boas intenções.</span>
-            <span lang="en">The right solution is the simplest one that holds the real problem, not the most elegant one I could build. An abstraction nobody asked for is technical debt with good intentions.</span>
-          </p>
-        </li>
-        <li class="principio">
-          <span class="principio-n">05</span>
-          <h3 class="principio-t"><span lang="pt-BR">Honestidade cedo</span><span lang="en">Honesty, early</span></h3>
-          <p class="principio-d">
-            <span lang="pt-BR">Prefiro a conversa desconfortável no dia 3 à surpresa no dia 30. Se o prazo não fecha, digo antes; se eu não sei, digo que não sei e volto com resposta.</span>
-            <span lang="en">I'd rather have the uncomfortable conversation on day 3 than the surprise on day 30. If the deadline doesn't hold, I say so early; if I don't know, I say I don't know and come back with an answer.</span>
-          </p>
-        </li>
-        <li class="principio">
-          <span class="principio-n">06</span>
-          <h3 class="principio-t"><span lang="pt-BR">Produção exige operação</span><span lang="en">Production needs operating</span></h3>
-          <p class="principio-d">
-            <span lang="pt-BR">Deploy não é entrega. Quem recebe precisa saber <b>o que mudou, o que pode quebrar e como voltar atrás</b>, além de log e de um jeito de perceber a falha antes do cliente perceber.</span>
-            <span lang="en">A deploy isn't a delivery. Whoever receives it needs to know <b>what changed, what can break and how to roll back</b>, plus logs and a way to notice the failure before the customer does.</span>
-          </p>
-        </li>
-      </ol>
-
-      <figure class="metodo-quote">
-        <q><span lang="pt-BR">Nenhuma dessas seis linhas é sobre código. É exatamente por isso que elas vêm antes.</span><span lang="en">None of these six lines is about code. That is exactly why they come first.</span></q>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ============ PROJETOS ============ -->
-  <section class="sec wrap" id="projetos">
-    <div class="sec-head">
-      <span class="mono"><span lang="pt-BR">Decisão · Risco · Evidência</span><span lang="en">Decision · Risk · Evidence</span></span>
-      <h2 class="sec-title"><span lang="pt-BR">Projetos</span><span lang="en">Projects</span></h2>
-      <span class="sec-index" aria-hidden="true">02</span>
-    </div>
-
-    <p class="sec-note">
-      <span lang="pt-BR">Lista de tecnologia todo mundo tem. Abaixo, cada projeto está descrito pela decisão que eu tomei, o risco que ela endereçava e a evidência de que funciona. É assim que eu penso projeto.</span>
-      <span lang="en">Everyone has a tech list. Below, each project is described by the decision I made, the risk it addressed and the evidence that it works. That's how I think about projects.</span>
-    </p>
-
-    <!-- 1 -->
-    <article class="proj">
-      <div class="proj-top">
-        <h3 class="proj-name">
-          <a href="https://github.com/vsys-val/fastapi-merchant-app" target="_blank" rel="noopener">fastapi-merchant-app</a>
-          <span class="stamp stamp-mini"><span lang="pt-BR">Caso 01</span><span lang="en">Case 01</span></span>
-        </h3>
-        <span class="proj-kind"><span lang="pt-BR">API em produção · Python</span><span lang="en">Live API · Python</span></span>
-      </div>
-      <p class="proj-line">
-        <span lang="pt-BR">API de catálogo de produtos e avaliações de consumidores. <b>Rodando em produção</b> no Render, com PostgreSQL no Supabase. Não é projeto de pasta local.</span>
-        <span lang="en">An API for a product catalog and consumer reviews. <b>Running in production</b> on Render with PostgreSQL on Supabase. Not a local-folder project.</span>
-      </p>
-      <div class="dre">
-        <div class="dre-cell">
-          <h4><span lang="pt-BR">Decisão</span><span lang="en">Decision</span></h4>
-          <p>
-            <span lang="pt-BR">Credenciais separadas: um papel administrativo só para migrações, e outro de privilégio mínimo para o runtime, com RLS ligado nas tabelas de negócio e internas.</span>
-            <span lang="en">Split credentials: an admin role for migrations only, and a least-privilege role for runtime, with RLS enabled on business and internal tables.</span>
-          </p>
-        </div>
-        <div class="dre-cell is-risk">
-          <h4><span lang="pt-BR">Risco</span><span lang="en">Risk</span></h4>
-          <p>
-            <span lang="pt-BR">Uma falha na camada da API não pode virar acesso irrestrito ao banco. Se a aplicação cair, o estrago para no papel que ela usa.</span>
-            <span lang="en">A flaw in the API layer must not become unrestricted database access. If the app is compromised, the blast radius stops at the role it runs as.</span>
-          </p>
-        </div>
-        <div class="dre-cell">
-          <h4><span lang="pt-BR">Evidência</span><span lang="en">Evidence</span></h4>
-          <p>
-            <span lang="pt-BR">127 testes automatizados, smoke test diário contra a API publicada e rate limit de login atômico resolvido no próprio Postgres, não em memória.</span>
-            <span lang="en">127 automated tests, a daily smoke test against the published API, and atomic login rate limiting solved in Postgres itself, not in memory.</span>
-          </p>
-        </div>
-      </div>
-      <ul class="proj-stack">
-        <li>FastAPI</li><li>SQLAlchemy</li><li>Alembic</li><li>PostgreSQL</li>
-        <li>JWT + Argon2id</li><li>Pytest</li><li>GitHub Actions</li><li>Render · Supabase</li>
-      </ul>
-    </article>
-
-    <!-- 2 -->
-    <article class="proj">
-      <div class="proj-top">
-        <h3 class="proj-name">
-          <a href="https://github.com/vsys-val/job-market-monitor" target="_blank" rel="noopener">job-market-monitor</a>
-          <span class="stamp stamp-mini"><span lang="pt-BR">Caso 02</span><span lang="en">Case 02</span></span>
-        </h3>
-        <span class="proj-kind"><span lang="pt-BR">Pipeline de dados · Python</span><span lang="en">Data pipeline · Python</span></span>
-      </div>
-      <p class="proj-line">
-        <span lang="pt-BR">Coletor de vagas remotas da área de dados: consome duas APIs públicas, normaliza para um modelo único, guarda em SQLite e exporta CSV. Nasceu de um problema meu: <b>procurar estágio</b>.</span>
-        <span lang="en">A collector for remote data-role job posts: reads two public APIs, normalizes them into one model, stores in SQLite and exports CSV. It came from a problem of my own: <b>looking for an internship</b>.</span>
-      </p>
-      <div class="dre">
-        <div class="dre-cell">
-          <h4><span lang="pt-BR">Decisão</span><span lang="en">Decision</span></h4>
-          <p>
-            <span lang="pt-BR">Deduplicação por URL na camada de persistência, não no consumo. Um filtro local compensa o comportamento inconsistente de uma das APIs.</span>
-            <span lang="en">Deduplication by URL at the persistence layer, not at read time. A local filter compensates for one API's inconsistent behavior.</span>
-          </p>
-        </div>
-        <div class="dre-cell is-risk">
-          <h4><span lang="pt-BR">Risco</span><span lang="en">Risk</span></h4>
-          <p>
-            <span lang="pt-BR">As duas fontes publicam a mesma vaga. Contar duas vezes envenena qualquer análise feita depois, e ninguém percebe até a conclusão estar errada.</span>
-            <span lang="en">Both sources publish the same posting. Counting it twice poisons every later analysis, and nobody notices until the conclusion is wrong.</span>
-          </p>
-        </div>
-        <div class="dre-cell">
-          <h4><span lang="pt-BR">Evidência</span><span lang="en">Evidence</span></h4>
-          <p>
-            <span lang="pt-BR">Histórico de execuções com timestamp, log em terminal e arquivo, tratamento de falha de requisição e suíte de testes em Pytest.</span>
-            <span lang="en">Timestamped run history, terminal and file logging, graceful request-failure handling, and a Pytest suite.</span>
-          </p>
-        </div>
-      </div>
-      <ul class="proj-stack">
-        <li>Python 3.12</li><li>SQLite</li><li>Pandas</li><li>Requests</li><li>Pytest</li><li>CLI</li>
-      </ul>
-    </article>
-
-    <!-- 3 -->
-    <article class="proj">
-      <div class="proj-top">
-        <h3 class="proj-name">ForHouse<span class="stamp stamp-mini"><span lang="pt-BR">Caso 03</span><span lang="en">Case 03</span></span></h3>
-        <span class="proj-kind"><span lang="pt-BR">Java · Spring · projeto em grupo</span><span lang="en">Java · Spring · team project</span></span>
-      </div>
-      <p class="proj-line">
-        <span lang="pt-BR">Plataforma de intermediação de serviços domésticos, feita em grupo na UERJ: API em Spring Boot, protótipo navegável de 18 telas e documentação de modelagem.</span>
-        <span lang="en">A home-services marketplace built with a team at UERJ: a Spring Boot API, an 18-screen clickable prototype and full modeling documentation.</span>
-      </p>
-      <div class="dre">
-        <div class="dre-cell">
-          <h4><span lang="pt-BR">Decisão</span><span lang="en">Decision</span></h4>
-          <p>
-            <span lang="pt-BR">O enum de situação do agendamento é ao mesmo tempo a coluna persistida e a fábrica do objeto de estado; o estado vive como <code>@Transient</code>, reconstruído no <code>@PostLoad</code>.</span>
-            <span lang="en">The booking-status enum is both the persisted column and the factory for the state object; the state itself is <code>@Transient</code>, rebuilt on <code>@PostLoad</code>.</span>
-          </p>
-        </div>
-        <div class="dre-cell is-risk">
-          <h4><span lang="pt-BR">Risco</span><span lang="en">Risk</span></h4>
-          <p>
-            <span lang="pt-BR">Mapear cinco classes de estado como entidades só para satisfazer o padrão State: banco poluído, migração cara, nenhum ganho real.</span>
-            <span lang="en">Mapping five state classes as entities just to satisfy the State pattern: a polluted schema, expensive migrations, no real gain.</span>
-          </p>
-        </div>
-        <div class="dre-cell">
-          <h4><span lang="pt-BR">Evidência</span><span lang="en">Evidence</span></h4>
-          <p>
-            <span lang="pt-BR"><code>open-in-view</code> desligado e conversão entidade→DTO dentro da transação: corrigiu um <code>LazyInitializationException</code> real. O domínio não importa nada do framework, então roda em teste puro.</span>
-            <span lang="en"><code>open-in-view</code> disabled and entity→DTO conversion inside the transaction: fixed a real <code>LazyInitializationException</code>. The domain imports nothing from the framework, so it runs in plain unit tests.</span>
-          </p>
-        </div>
-      </div>
-      <ul class="proj-stack">
-        <li>Java 21</li><li>Spring Boot 3.3</li><li>JPA</li><li>JWT · BCrypt</li><li>RBAC</li><li>OpenAPI</li><li>State · Builder</li>
-      </ul>
-    </article>
-
-    <div class="outros">
-      <span class="mono outros-h"><span lang="pt-BR">Outros repositórios</span><span lang="en">Other repositories</span></span>
-      <div class="outros-list">
-        <a href="https://github.com/vsys-val/spring-park-api" target="_blank" rel="noopener">spring-park-api · Java · Spring · Docker</a>
-        <a href="https://github.com/vsys-val/computer-vision-fundamentals" target="_blank" rel="noopener">computer-vision-fundamentals</a>
-        <a href="https://github.com/vsys-val/linux-cli-survival-kit" target="_blank" rel="noopener">linux-cli-survival-kit</a>
+      <div class="offer">
+        <h3><span lang="pt-BR">Reduzir o custo da operação</span><span lang="en">Lower operating costs</span></h3>
+        <p><span lang="pt-BR">Mapeamos o trabalho manual e calculamos quanto ele custa por mês. Comparo essa conta com o custo de criar e manter uma automação para estimar quando ela se paga.</span><span lang="en">We map manual work and calculate its monthly cost. I compare that figure with the cost of building and maintaining an automation to estimate the payback period.</span></p>
       </div>
     </div>
   </section>
 
-  <!-- ============ FERRAMENTAS ============ -->
-  <section class="sec wrap" id="ferramentas">
-    <div class="sec-head">
-      <span class="mono"><span lang="pt-BR">Sem barrinha de proficiência</span><span lang="en">No proficiency bars</span></span>
-      <h2 class="sec-title"><span lang="pt-BR">Ferramentas</span><span lang="en">Tools</span></h2>
-      <span class="sec-index" aria-hidden="true">03</span>
-    </div>
-
-    <p class="sec-note">
-      <span lang="pt-BR">Ninguém sabe o que "Python 85%" significa. Então: o que já foi para produção, o que uso sem abrir a documentação a cada cinco minutos, e o que ainda estou aprendendo.</span>
-      <span lang="en">Nobody knows what "Python 85%" means. So instead: what has shipped to production, what I use without opening the docs every five minutes, and what I'm still learning.</span>
-    </p>
-
-    <div class="tools">
-      <div class="tool-col is-prod">
-        <h3><span lang="pt-BR">Foi para produção</span><span lang="en">Shipped to production</span></h3>
-        <p class="tool-sub"><span lang="pt-BR">Usei em algo que outras pessoas acessam.</span><span lang="en">Used in something other people access.</span></p>
-        <ul>
-          <li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>SQLAlchemy · Alembic</li>
-          <li>Pytest</li><li>Git · GitHub Actions</li><li>Render · Supabase</li>
-        </ul>
-      </div>
-      <div class="tool-col">
-        <h3><span lang="pt-BR">Uso com conforto</span><span lang="en">Comfortable with</span></h3>
-        <p class="tool-sub"><span lang="pt-BR">Resolvo problema real sem tutorial aberto.</span><span lang="en">I solve real problems without a tutorial open.</span></p>
-        <ul>
-          <li>Java · Spring Boot</li><li>SQL</li><li>Pandas</li><li>SQLite</li>
-          <li>Linux · CLI</li><li>REST · OpenAPI</li><li>JWT · Argon2 · BCrypt</li><li>Docker</li>
-        </ul>
-      </div>
-      <div class="tool-col">
-        <h3><span lang="pt-BR">Estudando agora</span><span lang="en">Learning right now</span></h3>
-        <p class="tool-sub"><span lang="pt-BR">Sei o suficiente para saber o que não sei.</span><span lang="en">I know enough to know what I don't.</span></p>
-        <ul>
-          <li>Polars</li><li><span lang="pt-BR">Orquestração de pipelines</span><span lang="en">Pipeline orchestration</span></li>
-          <li><span lang="pt-BR">Visão computacional</span><span lang="en">Computer vision</span></li>
-          <li>MLOps</li><li><span lang="pt-BR">Modelagem dimensional</span><span lang="en">Dimensional modeling</span></li>
-        </ul>
-      </div>
+<section id="simulador" hidden>
+ <div class="split wrap">
+ <div><div class="kicker">03 / <span lang="pt-BR">Simulador</span><span lang="en">Calculator</span></div>
+ <h2><span lang="pt-BR">Vale automatizar?</span><span lang="en">Worth automating?</span></h2>
+ <p><span lang="pt-BR">Ajuste este exemplo com seus custos. Considere só as horas que você realmente consegue aproveitar em outro trabalho.</span><span lang="en">Adjust the sample costs. Count only the hours you can put to use elsewhere.</span></p>
+ <div class="sliders">
+<label for="hours"><span lang="pt-BR">Horas poupadas por mês</span><span lang="en">Hours saved per month</span><output for="hours"></output></label><input id="hours" type="range" min="0" max="160" step="1" value="30">
+<label for="rate"><span lang="pt-BR">Valor da hora</span><span lang="en">Hourly cost</span><output for="rate"></output></label><input id="rate" type="range" min="0" max="300" step="5" value="50">
+<label for="cost"><span lang="pt-BR">Investimento inicial</span><span lang="en">Initial investment</span><output for="cost"></output></label><input id="cost" type="range" min="0" max="30000" step="500" value="6000">
+<label for="fee"><span lang="pt-BR">Manutenção mensal</span><span lang="en">Monthly maintenance</span><output for="fee"></output></label><input id="fee" type="range" min="0" max="3000" step="50" value="300">
+</div></div>
+ <div class="receipt">
+ <div class="micro"><span lang="pt-BR">Estimativa de retorno</span><span lang="en">Estimated payback</span></div>
+ <strong id="pay" aria-live="polite"></strong>
+ <div class="bar"><div></div></div>
+ <p id="result"></p>
+ <details><summary><span lang="pt-BR">Como calculei</span><span lang="en">How it works</span></summary><p><span lang="pt-BR">O valor mensal das horas poupadas menos a manutenção dá a economia líquida estimada. Divido o investimento por essa economia. Tempo liberado só vira dinheiro se reduzir gastos ou gerar receita.</span><span lang="en">Estimated monthly savings equal the value of hours saved minus maintenance. I divide the initial investment by those savings. Freed time only turns into cash if it cuts costs or earns revenue.</span></p></details>
+ <button id="reset">↺ <span lang="pt-BR">Restaurar exemplo</span><span lang="en">Reset example</span></button>
+ </div>
+ </div>
+</section>
+<section id="sobre" class="split wrap about">
+    <img src="assets/sobre.webp" alt="Valério" width="1000" height="1250">
+    <div>
+      <div class="kicker">04 / <span lang="pt-BR">Sobre mim</span><span lang="en">About me</span></div>
+      <h2><span lang="pt-BR">Sou o Valério.</span><span lang="en">I’m Valério.</span></h2>
+      <p><span lang="pt-BR">Moro no Rio de Janeiro e estudo Ciência da Computação na UERJ. O que mais me atrai em empreender é poder partir de um incômodo que eu mesmo conheço, construir uma solução e descobrir se outras pessoas pagariam por ela.</span><span lang="en">I live in Rio de Janeiro and study computer science at UERJ. What draws me to entrepreneurship is starting with a problem I know firsthand, building a solution and finding out if others would pay for it.</span></p>
+      <p><span lang="pt-BR">Nos meus produtos, penso na margem desde o começo. Quanto sobra de cada venda depois de atender o cliente e manter o serviço funcionando? Essa conta orienta minhas escolhas de tecnologia.</span><span lang="en">I think about margins from day one. How much of each sale is left after supporting the customer and keeping the service running? That calculation guides my technology choices.</span></p>
+      <p id="ferramentas"><span lang="pt-BR">Trabalho com Python, FastAPI, Java, Spring Boot e PostgreSQL. Também estudo</span><span lang="en">I work with Python, FastAPI, Java, Spring Boot and PostgreSQL. I also study</span> <a href="https://github.com/vsys-val/computer-vision-fundamentals"><span lang="pt-BR">visão computacional</span><span lang="en">computer vision</span></a>.</p>
     </div>
   </section>
-
-  <!-- ============ SOBRE ============ -->
-  <section class="sec wrap" id="sobre">
-    <div class="sec-head">
-      <span class="mono"><span lang="pt-BR">Quem digita</span><span lang="en">Who's typing</span></span>
-      <h2 class="sec-title"><span lang="pt-BR">Sobre</span><span lang="en">About</span></h2>
-      <span class="sec-index" aria-hidden="true">04</span>
+  <section id="contato"><div class="wrap">
+    <div class="kicker"><span lang="pt-BR">Contato</span><span lang="en">Contact</span></div>
+    <h2><span lang="pt-BR">Vamos conversar?</span><span lang="en">Let’s talk.</span></h2>
+    <p><span lang="pt-BR">Me conte o que você quer vender ou qual tarefa mais toma tempo da sua equipe hoje.</span><span lang="en">Tell me what you want to sell or which task takes up most of your team’s time today.</span></p>
+    <div class="actions">
+      <a class="btn" href="mailto:versys.reggentia@gmail.com">versys.reggentia@gmail.com <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+      <div class="links"><a href="https://www.linkedin.com/in/valeriotech/">LinkedIn ↗</a><a href="https://github.com/vsys-val">GitHub ↗</a></div>
     </div>
-
-    <div class="sobre-grid">
-      <figure class="sobre-fig" id="sobreFig">
-        <img src="assets/sobre.webp" width="1000" height="1250" alt="Valério" loading="lazy">
-        <figcaption>Valério · Rio de Janeiro</figcaption>
-      </figure>
-
-      <div class="sobre-body">
-        <p class="sobre-lead">
-          <span lang="pt-BR">Gosto mais de entender <span class="accent">por que</span> uma coisa quebra do que de fazer ela funcionar de primeira.</span>
-          <span lang="en">I'm more interested in <span class="accent">why</span> something breaks than in making it work on the first try.</span>
-        </p>
-        <p>
-          <span lang="pt-BR">Estou no sétimo período de Ciência da Computação na UERJ. No caminho, descobri que a parte que mais me interessa não é a mais difícil tecnicamente. É a conversa antes do código: entender o negócio, achar a dor de verdade e escolher a solução mais simples que aguenta o problema.</span>
-          <span lang="en">I'm in the seventh semester of Computer Science at UERJ. Along the way I found that the part that interests me most isn't the technically hardest one. It's the conversation before the code: understanding the business, finding the actual pain, and picking the simplest solution that holds the problem.</span>
-        </p>
-        <p>
-          <span lang="pt-BR">Isso acabou virando método, e o método acabou virando ferramenta. Provavelmente diz mais sobre mim do que qualquer lista de tecnologia. Trabalho bem quando o prazo é claro, o escopo é honesto e alguém do outro lado quer o problema resolvido, não impressionado.</span>
-          <span lang="en">That turned into a method, and the method turned into tooling. It probably says more about me than any tech list. I work well when the deadline is clear, the scope is honest, and someone on the other side wants the problem solved, not flattered.</span>
-        </p>
-        <p>
-          <span lang="pt-BR">Procurando estágio ou primeira posição em <b>backend Python</b> ou <b>dados</b>. Se o encaixe for outro e fizer sentido, também quero ouvir.</span>
-          <span lang="en">Looking for an internship or a first role in <b>Python backend</b> or <b>data</b>. If the fit is something else and it makes sense, I still want to hear it.</span>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CONTATO ============ -->
-  <section class="sec contato" id="contato">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="mono"><span lang="pt-BR">Disponível</span><span lang="en">Available</span></span>
-        <h2 class="sec-title"><span lang="pt-BR">Contato</span><span lang="en">Contact</span></h2>
-        <span class="sec-index" aria-hidden="true">05</span>
-      </div>
-
-      <p class="contato-lead">
-        <span lang="pt-BR">Se você tem um problema e quer alguém que pergunte bastante antes de prometer, me escreve.</span>
-        <span lang="en">If you have a problem and want someone who asks a lot before promising anything, write to me.</span>
-      </p>
-
-      <div class="contato-links">
-        <a class="clink" href="mailto:versys.reggentia@gmail.com">
-          <span class="clink-k">E-mail</span>
-          <span class="clink-v">versys.reggentia@gmail.com</span>
-        </a>
-        <a class="clink" href="https://github.com/vsys-val" target="_blank" rel="noopener">
-          <span class="clink-k">GitHub</span>
-          <span class="clink-v">github.com/vsys-val</span>
-        </a>
-        <a class="clink" href="https://www.linkedin.com/in/valeriotech/" target="_blank" rel="noopener">
-          <span class="clink-k">LinkedIn</span>
-          <span class="clink-v">linkedin.com/in/valeriotech</span>
-        </a>
-      </div>
-    </div>
-  </section>
+  </div></section>
 </main>
-
-<footer class="footer">
-  <div class="wrap footer-in">
-    <span>© <span id="yr">2026</span> Valério</span>
-    <span lang="pt-BR">Rio de Janeiro, Brasil</span>
-    <span lang="en">Rio de Janeiro, Brazil</span>
-  </div>
+<footer>
+  <span>Valério · Rio de Janeiro, <span lang="pt-BR">Brasil</span><span lang="en">Brazil</span></span>
+  <a class="link" href="#inicio"><span lang="pt-BR">Voltar ao topo</span><span lang="en">Back to top</span> ↑</a>
 </footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 <script>
-(function () {
-  "use strict";
-  var root = document.documentElement;
-  root.classList.add("js");
-  document.getElementById("yr").textContent = new Date().getFullYear();
+const buttons = document.querySelectorAll('[data-language]');
+const titlePT = document.title;
+function setLanguage(lang) {
+  document.documentElement.lang = lang;
+  document.title = lang === 'en' ? 'Valério | Digital products and technology consulting' : titlePT;
+  buttons.forEach(button => button.setAttribute('aria-pressed', button.dataset.language === lang));
+}
+const url = new URL(location.href);
+let preference;
+try { preference = localStorage.getItem('val-lang'); } catch {}
+const initial = url.searchParams.get('lang') || preference || navigator.language;
+setLanguage(initial.startsWith('pt') ? 'pt-BR' : 'en');
+document.querySelector('.langs').hidden = false;
+buttons.forEach(button => button.addEventListener('click', () => {
+  const lang = button.dataset.language;
+  setLanguage(lang);
+  render();
+  try { localStorage.setItem('val-lang', lang); } catch {}
+  const current = new URL(location.href);
+  current.searchParams.set('lang', lang.slice(0,2));
+  try { history.replaceState(null, '', current); } catch {}
+}));
+const get = id => document.getElementById(id);
+const all = selector => Array.from(document.querySelectorAll(selector));
+const en = () => document.documentElement.lang === 'en';
+const scenes = all('.scene');
+const steps = all('.steps button');
+let current = 0;
+function showScene(index) {
+  current = (index + scenes.length) % scenes.length;
+  get('stage').dataset.index = current;
+  scenes.forEach((el, i) => el.hidden = i !== current);
+  steps.forEach((el, i) => el.setAttribute('aria-pressed', i === current));
+  document.querySelector('.count').textContent = '0' + (current + 1) + ' / 03';
+}
+steps.forEach((el, i) => el.onclick = () => showScene(i));
+get('prev').onclick = () => showScene(current - 1);
+get('next').onclick = () => showScene(current + 1);
+document.querySelector('.controls').hidden = false;
 
-  /* ---------------- idioma ---------------- */
-  var langBtns = Array.prototype.slice.call(document.querySelectorAll("[data-lang-btn]"));
+get('dedup').onclick = () => {
+  const row = document.querySelector('.duplicate');
+  row.hidden = !row.hidden;
+  document.querySelector('.done').hidden = !row.hidden;
+  render();
+};
+get('test').onclick = () => {
+  document.querySelector('.response').classList.toggle('error');
+  render();
+};
+all('.slots button').forEach(button => button.onclick = () => {
+  all('.slots button').forEach(el => el.setAttribute('aria-pressed', el === button));
+  render();
+});
+function render() {
+  const t = (pt, english) => en() ? english : pt;
+  const names = t(['Anterior','Produto','Automação','Retorno','Próximo'],['Previous','Product','Automation','Payback','Next']);
+  all('.controls button').forEach((el,i) => el.setAttribute('aria-label',names[i]));
+  get('dedup').textContent = document.querySelector('.duplicate').hidden ? t('Restaurar lista','Reset list') : t('Remover URL repetida','Remove duplicate URL');
+  const error = document.querySelector('.response').classList.contains('error');
+  document.querySelector('.response strong').textContent = error ? '503' : '200 OK';
+  document.querySelector('.response > span').textContent = error ? t('Falha detectada pelo monitor','Outage detected by monitor') : t('Catálogo disponível','Catalog available');
+  get('test').textContent = error ? t('Restaurar serviço','Restore service') : t('Simular falha','Simulate outage');
+  document.querySelector('.slots + output').textContent = t('Horário escolhido','Selected time') + ' · ' + document.querySelector('.slots [aria-pressed=true]').textContent;
 
-  function setLang(code) {
-    root.setAttribute("data-lang", code);
-    root.lang = code === "en" ? "en" : "pt-BR";
-    langBtns.forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-lang-btn") === code));
-    });
-    try { localStorage.setItem("val-lang", code); } catch (e) {}
-    if (window.ScrollTrigger) ScrollTrigger.refresh();
-  }
-  langBtns.forEach(function (b) {
-    b.addEventListener("click", function () { setLang(b.getAttribute("data-lang-btn")); });
+  const format = new Intl.NumberFormat(t('pt-BR','en-US'),{maximumFractionDigits:1});
+  const cash = n => 'R$ ' + format.format(n);
+  const [hours,rate,cost,fee] = all('.sliders input').map(input => {
+    const value = input.valueAsNumber;
+    const text = input.id === 'hours' ? value + ' h' : cash(value);
+    input.previousElementSibling.querySelector('output').textContent = text;
+    input.setAttribute('aria-valuetext',text);
+    return value;
   });
+  const saved = hours * rate - fee;
+  const months = Math.ceil(cost / saved * 10) / 10;
+  get('pay').textContent = saved <= 0 ? t('Sem retorno','No payback') : cost === 0 ? t('Imediato','Immediate') :
+    format.format(months) + (months === 1 ? t(' mês',' month') : t(' meses',' months'));
+  const percent = saved <= 0 ? 0 : cost === 0 ? 100 : Math.min(100, Math.floor(1200 * saved / cost));
+  document.querySelector('.bar div').style.transform = 'scaleX(' + percent / 100 + ')';
+  get('result').textContent = saved <= 0 ? t('O valor das horas poupadas não supera a manutenção.','Maintenance equals or exceeds the value of time saved.') :
+    cash(saved) + t(' de economia estimada por mês.',' estimated monthly savings.') +
+    (cost ? ' ' + percent + t('% do investimento recuperado em até um ano.','% of the investment recovered within a year.') : '');
+}
+all('.sliders input').forEach(el => el.oninput = render);
+get('reset').onclick = () => {
+  all('.sliders input').forEach(el => el.value = el.defaultValue);
+  render();
+};
+get('simulador').hidden = false;
+document.body.classList.add('interactive');
+render();
 
-  var stored = null;
-  try { stored = localStorage.getItem("val-lang"); } catch (e) {}
-  if (stored === "en" || stored === "pt") {
-    setLang(stored);
-  } else if ((navigator.language || "").slice(0, 2).toLowerCase() !== "pt") {
-    setLang("en");
-  }
-
-  /* ---------------- nav ---------------- */
-  var nav = document.getElementById("nav");
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
-  var spineNow = document.getElementById("spineNow");
-  var spineBar = document.querySelector(".spine-bar");
-
-  var sectionNames = {
-    top: ["início", "start"],
-    metodo: ["método", "method"],
-    projetos: ["projetos", "projects"],
-    ferramentas: ["ferramentas", "tools"],
-    sobre: ["sobre", "about"],
-    contato: ["contato", "contact"]
-  };
-
-  function markSection(id) {
-    var pair = sectionNames[id];
-    if (pair && spineNow) {
-      spineNow.textContent = root.getAttribute("data-lang") === "en" ? pair[1] : pair[0];
-    }
-    navLinks.forEach(function (a) {
-      var on = a.getAttribute("href") === "#" + id;
-      if (on) a.setAttribute("aria-current", "true");
-      else a.removeAttribute("aria-current");
-    });
-  }
-
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var hasGsap = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
-
-  if (hasGsap) gsap.registerPlugin(ScrollTrigger);
-
-  /* ---------------- lenis ---------------- */
-  var lenis = null;
-  if (!reduce && typeof window.Lenis !== "undefined" && hasGsap) {
-    lenis = new Lenis({ duration: 1.05, smoothWheel: true, touchMultiplier: 1.4 });
-    lenis.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
-    gsap.ticker.lagSmoothing(0);
-  }
-  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-    a.addEventListener("click", function (ev) {
-      var id = a.getAttribute("href");
-      if (id.length < 2) return;
-      var el = document.querySelector(id);
-      if (!el) return;
-      ev.preventDefault();
-      if (lenis) lenis.scrollTo(el, { offset: -10 });
-      else el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-    });
-  });
-
-  /* ---------------- estado do nav / spine ---------------- */
-  function onScroll() {
-    var y = window.scrollY || window.pageYOffset;
-    if (y > window.innerHeight * 0.55) nav.classList.add("is-up");
-    else nav.classList.remove("is-up");
-    var max = document.body.scrollHeight - window.innerHeight;
-    if (spineBar) spineBar.style.setProperty("--p", (max > 0 ? (y / max) * 100 : 0).toFixed(2) + "%");
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  Object.keys(sectionNames).forEach(function (id) {
-    var el = document.getElementById(id);
-    if (!el) return;
-    if (hasGsap) {
-      ScrollTrigger.create({
-        trigger: el,
-        start: "top 45%",
-        end: "bottom 45%",
-        onEnter: function () { markSection(id); },
-        onEnterBack: function () { markSection(id); }
-      });
-    }
-  });
-
-  if (!hasGsap || reduce) return;
-
-  /* ---------------- split por caractere ---------------- */
-  function splitChars(el) {
-    var text = el.textContent;
-    el.textContent = "";
-    var frag = document.createDocumentFragment();
-    for (var i = 0; i < text.length; i++) {
-      var s = document.createElement("span");
-      s.className = "ch";
-      s.textContent = text[i] === " " ? " " : text[i];
-      frag.appendChild(s);
-    }
-    el.appendChild(frag);
-    return el.querySelectorAll(".ch");
-  }
-
-  /* ---------------- abertura ---------------- */
-  var heroName = document.getElementById("heroName");
-  var chars = splitChars(heroName);
-
-  var intro = gsap.timeline({ defaults: { ease: "expo.out" } });
-  intro
-    .from(".hero-top .hero-eyebrow span, .hero-top .lang", { yPercent: 120, opacity: 0, duration: 1, stagger: 0.06 }, 0)
-    .from(chars, { yPercent: 118, opacity: 0, duration: 1.25, stagger: 0.045 }, 0.1)
-    .from(".hero-thesis", { y: 26, opacity: 0, duration: 1.1 }, 0.55)
-    .from(".hero-sub", { y: 20, opacity: 0, duration: 1 }, 0.68)
-    .from("#heroFig", { clipPath: "inset(100% 0% 0% 0%)", duration: 1.35, ease: "power4.out" }, 0.35)
-    .from(".meta-row", { y: 22, opacity: 0, duration: 0.9, stagger: 0.08 }, 0.8)
-    .from(".hero-cta .btn", { y: 18, opacity: 0, duration: 0.8, stagger: 0.07 }, 1.0);
-
-  /* parallax leve no retrato do hero */
-  gsap.to("#heroFig img", {
-    yPercent: -5,
-    ease: "none",
-    scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.6 }
-  });
-
-  /* ---------------- títulos de seção ---------------- */
-  gsap.utils.toArray(".sec-head").forEach(function (head) {
-    gsap.from(head.children, {
-      y: 30, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.09,
-      scrollTrigger: { trigger: head, start: "top 88%", once: true }
-    });
-  });
-
-  /* ---------------- método ---------------- */
-  gsap.from(".metodo-intro", {
-    y: 28, opacity: 0, duration: 1, ease: "expo.out",
-    scrollTrigger: { trigger: ".metodo-intro", start: "top 86%", once: true }
-  });
-
-  gsap.utils.toArray(".principio").forEach(function (li) {
-    var tl = gsap.timeline({
-      scrollTrigger: { trigger: li, start: "top 84%", once: true }
-    });
-    tl.from(li.querySelector(".principio-n"), { opacity: 0, x: -14, duration: .7, ease: "power3.out" }, 0)
-      .from(li.querySelector(".principio-t"), { opacity: 0, y: 26, duration: .95, ease: "expo.out" }, 0.05)
-      .from(li.querySelector(".principio-d"), { opacity: 0, y: 18, duration: .9, ease: "expo.out" }, 0.16);
-  });
-
-  gsap.from(".metodo-quote > *", {
-    opacity: 0, y: 32, duration: 1.1, ease: "expo.out", stagger: 0.12,
-    scrollTrigger: { trigger: ".metodo-quote", start: "top 85%", once: true }
-  });
-
-  /* ---------------- projetos ---------------- */
-  gsap.utils.toArray(".proj").forEach(function (card) {
-    var tl = gsap.timeline({
-      scrollTrigger: { trigger: card, start: "top 82%", once: true }
-    });
-    tl.from(card.querySelector(".proj-top"), { opacity: 0, y: 30, duration: .95, ease: "expo.out" }, 0)
-      .from(card.querySelector(".proj-line"), { opacity: 0, y: 20, duration: .85, ease: "expo.out" }, 0.1)
-      .from(card.querySelectorAll(".dre-cell"), { opacity: 0, y: 24, duration: .9, ease: "expo.out", stagger: 0.09 }, 0.18)
-      .from(card.querySelectorAll(".proj-stack li"), { opacity: 0, y: 12, duration: .55, ease: "power3.out", stagger: 0.025 }, 0.34);
-  });
-
-  gsap.from(".outros-list a", {
-    opacity: 0, y: 14, duration: .6, ease: "power3.out", stagger: 0.06,
-    scrollTrigger: { trigger: ".outros", start: "top 90%", once: true }
-  });
-
-  /* ---------------- ferramentas ---------------- */
-  gsap.utils.toArray(".tool-col").forEach(function (col, i) {
-    gsap.from(col.querySelectorAll("h3, .tool-sub, li"), {
-      opacity: 0, y: 20, duration: .8, ease: "expo.out", stagger: 0.045, delay: i * 0.07,
-      scrollTrigger: { trigger: ".tools", start: "top 82%", once: true }
-    });
-  });
-  gsap.utils.toArray(".sec-note").forEach(function (n) {
-    gsap.from(n, {
-      opacity: 0, y: 22, duration: .9, ease: "expo.out",
-      scrollTrigger: { trigger: n, start: "top 88%", once: true }
-    });
-  });
-
-  /* ---------------- sobre ---------------- */
-  gsap.from("#sobreFig", {
-    clipPath: "inset(0% 0% 100% 0%)", duration: 1.3, ease: "power4.out",
-    scrollTrigger: { trigger: "#sobreFig", start: "top 84%", once: true }
-  });
-  gsap.to("#sobreFig img", {
-    yPercent: -3, ease: "none",
-    scrollTrigger: { trigger: "#sobre", start: "top bottom", end: "bottom top", scrub: 0.6 }
-  });
-  gsap.from(".sobre-body > *", {
-    opacity: 0, y: 26, duration: 1, ease: "expo.out", stagger: 0.1,
-    scrollTrigger: { trigger: ".sobre-body", start: "top 84%", once: true }
-  });
-
-  /* ---------------- contato ---------------- */
-  gsap.from(".contato-lead", {
-    opacity: 0, y: 30, duration: 1.05, ease: "expo.out",
-    scrollTrigger: { trigger: ".contato-lead", start: "top 86%", once: true }
-  });
-  gsap.from(".clink", {
-    opacity: 0, y: 24, duration: .9, ease: "expo.out", stagger: 0.09,
-    scrollTrigger: { trigger: ".contato-links", start: "top 88%", once: true }
-  });
-
-  ScrollTrigger.refresh();
-})();
 </script>
 </body>
 </html>
